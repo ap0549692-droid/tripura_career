@@ -1,14 +1,13 @@
 <?php
-putenv('APP_ENV=production');
-putenv('CACHE_STORE=array');
-putenv('CACHE_DRIVER=array');
+// Ensure writable paths on Vercel
+@mkdir('/tmp/framework/cache', 0777, true);
+@mkdir('/tmp/framework/sessions', 0777, true);
+@mkdir('/tmp/framework/views', 0777, true);
+@mkdir('/tmp/logs', 0777, true);
+
+putenv('VIEW_COMPILED_PATH=/tmp/framework/views');
 putenv('SESSION_DRIVER=array');
-putenv('QUEUE_CONNECTION=sync');
-putenv('BROADCAST_CONNECTION=log');
-putenv('BROADCAST_DRIVER=log');
-putenv('FILESYSTEM_DISK=public');
+putenv('CACHE_STORE=array');
 putenv('LOG_CHANNEL=stderr');
 
-require __DIR__ . '/../vendor/autoload.php';
-$app = require_once __DIR__ . '/../bootstrap/app.php';
-return $app->handleRequest(Illuminate\Http\Request::capture());
+require __DIR__ . '/../public/index.php';
