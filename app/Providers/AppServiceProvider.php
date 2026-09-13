@@ -7,17 +7,22 @@ use Illuminate\Support\Facades\URL;
 
 class AppServiceProvider extends ServiceProvider
 {
-    
     public function register(): void
     {
-        
     }
 
-    
-   public function boot(): void
-{
-    if ($this->app->environment('production')) {
-        URL::forceScheme('https');
+    public function boot(): void
+    {
+        if ($this->app->environment('production')) {
+            URL::forceScheme('https');
+        }
+
+        // Fix for Vercel - storage not writable
+        if (getenv('VERCEL') || is_dir('/tmp')) {
+            config(['view.compiled' => '/tmp/framework/views']);
+            config(['filesystems.disks.local.root' => '/tmp/storage/app']);
+            config(['session.driver' => 'array']);
+            config(['cache.store' => 'array']);
+        }
     }
-}
 }
