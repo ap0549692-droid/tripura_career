@@ -20,7 +20,7 @@ class ApplicationController extends Controller
     $application->status = $request->status;
     $application->save();
 
-    // YEH 1 LINE NAYI - Mail bhej de
+    
     Mail::to($application->user->email)->send(new ScholarshipStatusMail($application));
 
     return back()->with('success', 'Status updated & Email sent to ' . $application->user->name);
