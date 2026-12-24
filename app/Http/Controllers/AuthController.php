@@ -14,7 +14,7 @@ class AuthController extends Controller {
         $request->validate(['name'=>'required','email'=>'required|email|unique:users','password'=>'required|min:6']);
         $otp = rand(100000, 999999);
         session(['otp'=>$otp, 'reg_data'=>$request->all()]);
-        // Testing ke liye OTP screen pe dikhayenge, email baad me lagayenge
+        
         return redirect('/verify-otp')->with('otp_msg', "Tera OTP hai: $otp");
     }
 
