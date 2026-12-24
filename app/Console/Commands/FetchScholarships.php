@@ -127,13 +127,13 @@ class FetchScholarships extends Command
     $image = $manager->create(1080, 1350);
     $image->fill('#0f172a');
 
-    // Header Blue
+    
     $image->drawRectangle(0, 0, function($r){ $r->size(1080, 220); $r->background('#1e40af'); });
 
     $fontBold = public_path('fonts/Poppins-Bold.ttf');
     $fontRegular = public_path('fonts/Poppins-Regular.ttf');
 
-    // TRIPURA CAREER
+    
     $image->text('TRIPURA CAREER', 540, 50, function($f) use ($fontBold){
         $f->filename($fontBold); $f->size(50); $f->color('#ffffff'); $f->align('center'); $f->valign('top');
     });
@@ -141,37 +141,37 @@ class FetchScholarships extends Command
         $f->filename($fontBold); $f->size(32); $f->color('#bfdbfe'); $f->align('center');
     });
 
-    // White card
+    
     $image->drawRectangle(50, 260, function($r){ $r->size(980, 850); $r->background('#ffffff'); });
 
-    // Title
+    
     $title = strtoupper($scholarship->title);
     $title = wordwrap($title, 28, "\n", true);
     $image->text($title, 540, 300, function($f) use ($fontBold){
         $f->filename($fontBold); $f->size(38); $f->color('#0f172a'); $f->align('center'); $f->valign('top'); $f->lineHeight(1.3);
     });
 
-    // Amount Box Yellow
+    
     $image->drawRectangle(140, 600, function($r){ $r->size(800, 110); $r->background('#facc15'); });
     $amt = 'Amount: Rs. ' . ($scholarship->amount ?? 'As per norms');
     $image->text($amt, 540, 660, function($f) use ($fontBold){
         $f->filename($fontBold); $f->size(34); $f->color('#000000'); $f->align('center');
     });
 
-    // Eligibility
+    
     $elig = 'Eligibility: ' . ($scholarship->eligibility ?? 'Check official notification');
     $elig = wordwrap($elig, 55, "\n", true);
     $image->text($elig, 540, 800, function($f) use ($fontRegular){
         $f->filename($fontRegular); $f->size(22); $f->color('#334155'); $f->align('center'); $f->lineHeight(1.4);
     });
 
-    // Last Date RED
+    
     $date = 'Last Date: ' . \Carbon\Carbon::parse($scholarship->last_date ?? now()->addDays(15))->format('d M, Y');
     $image->text($date, 540, 920, function($f) use ($fontBold){
         $f->filename($fontBold); $f->size(32); $f->color('#dc2626'); $f->align('center');
     });
 
-    // Footer
+    
     $image->text('Apply at: scholarships.gov.in', 540, 1160, function($f) use ($fontRegular){
         $f->filename($fontRegular); $f->size(24); $f->color('#ffffff'); $f->align('center');
     });
@@ -188,7 +188,7 @@ class FetchScholarships extends Command
     {
         $caption = "🎓 {$scholarship->title}\n\nProvider: {$scholarship->provider}\nAmount: {$scholarship->amount}\nEligibility: {$scholarship->eligibility}\nLast Date: " . Carbon::parse($scholarship->last_date)->format('d M Y') . "\n\nApply Link in Bio / Visit scholarships.gov.in\n\n#TripuraScholarship #ScholarshipAlert #TripuraCareer";
 
-        // Upload to Catbox for Public URL
+        
         $response = Http::attach('fileToUpload', file_get_contents($posterPath), basename($posterPath))
             ->post('https://catbox.moe/user/api.php', ['reqtype' => 'fileupload']);
         
@@ -196,7 +196,7 @@ class FetchScholarships extends Command
         $this->info("-> Public URL: $publicUrl");
 
         if (str_starts_with($publicUrl, 'https://')) {
-            // FB Post
+            
             $fbPageId = env('FB_PAGE_ID');
             $fbToken = env('FB_PAGE_TOKEN');
             if ($fbPageId && $fbToken) {
@@ -208,7 +208,7 @@ class FetchScholarships extends Command
                 $this->info("-> FB Posted");
             }
 
-            // IG Post
+            
             $igUserId = env('IG_USER_ID');
             $igToken = env('IG_PAGE_TOKEN');
             if ($igUserId && $igToken) {
