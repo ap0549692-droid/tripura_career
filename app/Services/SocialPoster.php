@@ -3,7 +3,7 @@ namespace App\Services;
 use Illuminate\Support\Facades\Http;
 
 class SocialPoster {
-    // Facebook Page pe post
+    
     public static function postToFacebook($message, $link) {
         $pageId = env('FB_PAGE_ID');
         $token = env('FB_PAGE_ACCESS_TOKEN');
@@ -15,19 +15,19 @@ class SocialPoster {
         ]);
     }
 
-    // Instagram pe post (Photo ke saath)
+    
     public static function postToInstagram($message, $imageUrl) {
         $igUserId = env('IG_USER_ID');
         $token = env('FB_PAGE_ACCESS_TOKEN');
 
-        // Step 1: Create container
+        
         $container = Http::post("https://graph.facebook.com/v19.0/{$igUserId}/media", [
             'image_url' => $imageUrl,
             'caption' => $message,
             'access_token' => $token
         ])->json();
 
-        // Step 2: Publish
+        
         if(isset($container['id'])) {
             return Http::post("https://graph.facebook.com/v19.0/{$igUserId}/media_publish", [
                 'creation_id' => $container['id'],
@@ -36,7 +36,7 @@ class SocialPoster {
         }
     }
     
-    // WhatsApp Group/Channel pe (via WATI / Ultramsg)
+    
     public static function postToWhatsApp($message) {
         $instanceId = env('WHATSAPP_INSTANCE_ID');
         $token = env('WHATSAPP_TOKEN');
