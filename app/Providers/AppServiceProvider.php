@@ -7,7 +7,7 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        // Vercel pe ye sabse pehle chalna chahiye
+        
         if (getenv('VERCEL')) {
             @mkdir('/tmp/framework/views', 0777, true);
             @mkdir('/tmp/framework/cache/data', 0777, true);
