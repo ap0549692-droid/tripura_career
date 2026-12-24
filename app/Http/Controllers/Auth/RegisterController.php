@@ -19,7 +19,7 @@ class RegisterController extends Controller
         $this->middleware('guest');
     }
 
-    // Tera route showRegister mang raha tha, isliye ye add kiya
+    
     public function showRegister()
     {
         return $this->showRegistrationForm();
