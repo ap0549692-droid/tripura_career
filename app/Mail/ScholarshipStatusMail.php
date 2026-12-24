@@ -20,6 +20,6 @@ class ScholarshipStatusMail extends Mailable
     public function build()
     {
         return $this->subject('Scholarship Application Status Update')
-                    ->view('emails.scholarship-status'); // YE LINE SABSE IMPORTANT
+                    ->view('emails.scholarship-status');
     }
 }
