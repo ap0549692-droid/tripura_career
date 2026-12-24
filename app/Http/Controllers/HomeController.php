@@ -10,13 +10,13 @@ class HomeController extends Controller
 {
     public function index()
     {
-        // Jobs
+        
         $jobs = Job::latest()->get();
 
-        // Admit Cards
+        
         $admitCards = AdmitCard::latest()->get();
 
-        // Scholarships
+        
         $scholarships = Scholarship::latest()->get();
 
         return view('home', compact(
