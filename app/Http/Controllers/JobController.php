@@ -52,12 +52,12 @@ class JobController extends Controller
         return view('jobs.index', compact('jobs'));
     }
 
-    // FIXED: Single show() with Feature 4 logic
+     Single show() with Feature 4 logic
     public function show($id)
     {
         $job = Job::findOrFail($id);
         
-        // Feature 4: Document Checklist Generator
+         Document Checklist Generator
         $documents = [];
         if($job->prtc_required || str_contains(strtolower($job->title), 'prtc')) {
             $documents[] = "PRTC Certificate (Permanent Resident)";
@@ -75,10 +75,10 @@ class JobController extends Controller
             $extraDocs = explode(',', $job->documents);
             $documents = array_merge($documents, $extraDocs);
         }
-        // Default docs
+        
         $documents = array_unique(array_merge($documents, ["Aadhaar Card", "Passport Photo", "Signature"]));
 
-        // Countdown calculation
+        
         $daysLeft = $job->last_date ? Carbon::now()->diffInDays(Carbon::parse($job->last_date), false) : null;
 
         return view('jobs.show', compact('job', 'documents', 'daysLeft'));
@@ -161,7 +161,7 @@ class JobController extends Controller
 
         $job = Job::create($validated);
 
-        // FACEBOOK AUTO POST
+        
         try {
             $pageId = env('FB_PAGE_ID');
             $pageToken = env('FB_PAGE_TOKEN');
