@@ -7,13 +7,7 @@ use Illuminate\Http\Request;
 
 class ScholarshipController extends Controller
 {
-    /*
-    |--------------------------------------------------------------------------
-    | PUBLIC SCHOLARSHIPS
-    |--------------------------------------------------------------------------
-    */
-
-    // Scholarship List
+    
     public function index()
     {
         $scholarships = Scholarship::latest()->get();
@@ -22,7 +16,7 @@ class ScholarshipController extends Controller
     }
 
 
-    // Single Scholarship
+    
     public function show($id)
     {
         $scholarship = Scholarship::findOrFail($id);
@@ -31,23 +25,13 @@ class ScholarshipController extends Controller
     }
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | ADMIN SCHOLARSHIPS
-    |--------------------------------------------------------------------------
-    */
-
-    // Admin Scholarship List
+    
     public function adminIndex(Request $request)
     {
         $query = Scholarship::query()->latest();
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | Filter: Tripura Scholarships
-        |--------------------------------------------------------------------------
-        */
+        
 
         if ($request->filter === 'tripura') {
 
@@ -62,11 +46,7 @@ class ScholarshipController extends Controller
         }
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | Filter: Garbage Scholarships
-        |--------------------------------------------------------------------------
-        */
+        
 
         if ($request->filter === 'garbage') {
 
@@ -75,11 +55,7 @@ class ScholarshipController extends Controller
         }
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | Search
-        |--------------------------------------------------------------------------
-        */
+        
 
         if ($request->filled('search')) {
 
@@ -95,11 +71,7 @@ class ScholarshipController extends Controller
         }
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | Pagination
-        |--------------------------------------------------------------------------
-        */
+        
 
         $scholarships = $query
             ->paginate(50)
@@ -113,11 +85,7 @@ class ScholarshipController extends Controller
     }
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | Bulk Delete Garbage Scholarships
-    |--------------------------------------------------------------------------
-    */
+    
 
     public function bulkDelete(Request $request)
     {
@@ -132,11 +100,7 @@ class ScholarshipController extends Controller
     }
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | CREATE SCHOLARSHIP
-    |--------------------------------------------------------------------------
-    */
+    
 
     public function create()
     {
@@ -144,11 +108,7 @@ class ScholarshipController extends Controller
     }
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | STORE SCHOLARSHIP
-    |--------------------------------------------------------------------------
-    */
+    
 
     public function store(Request $request)
     {
@@ -203,11 +163,7 @@ class ScholarshipController extends Controller
         ]);
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | Save Scholarship
-        |--------------------------------------------------------------------------
-        */
+        
 
         Scholarship::create([
 
@@ -246,11 +202,7 @@ class ScholarshipController extends Controller
     }
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | EDIT SCHOLARSHIP
-    |--------------------------------------------------------------------------
-    */
+    
 
     public function edit($id)
     {
@@ -263,11 +215,7 @@ class ScholarshipController extends Controller
     }
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | UPDATE SCHOLARSHIP
-    |--------------------------------------------------------------------------
-    */
+    
 
     public function update(Request $request, $id)
     {
@@ -360,11 +308,7 @@ class ScholarshipController extends Controller
     }
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | DELETE SCHOLARSHIP
-    |--------------------------------------------------------------------------
-    */
+    
 
     public function destroy($id)
     {
