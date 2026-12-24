@@ -43,7 +43,7 @@ class SocialPoster {
         
         return Http::post("https://api.ultramsg.com/{$instanceId}/messages/chat", [
             'token' => $token,
-            'to' => env('WHATSAPP_GROUP_ID'), // Group ID
+            'to' => env('WHATSAPP_GROUP_ID'),
             'body' => $message,
         ]);
     }
