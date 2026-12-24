@@ -7,13 +7,7 @@ use App\Models\AdmitCard;
 
 class AdmitCardController extends Controller
 {
-    /*
-    |--------------------------------------------------------------------------
-    | PUBLIC
-    |--------------------------------------------------------------------------
-    */
-
-    // All Admit Cards
+    
     public function index()
     {
         $admitCards = AdmitCard::latest()->get();
@@ -22,7 +16,7 @@ class AdmitCardController extends Controller
     }
 
 
-    // Single Admit Card
+    
     public function show($id)
     {
         $admitCard = AdmitCard::findOrFail($id);
@@ -31,13 +25,7 @@ class AdmitCardController extends Controller
     }
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | ADMIN
-    |--------------------------------------------------------------------------
-    */
-
-    // Admin Admit Card List
+    
     public function adminIndex()
     {
         $admitCards = AdmitCard::latest()->paginate(20);
@@ -46,14 +34,14 @@ class AdmitCardController extends Controller
     }
 
 
-    // Create Page
+    
     public function create()
     {
         return view('admin.admit-cards.create');
     }
 
 
-    // Save Admit Card
+    
     public function store(Request $request)
     {
         $request->validate([
@@ -74,7 +62,7 @@ class AdmitCardController extends Controller
     }
 
 
-    // Edit Page
+    
     public function edit($id)
     {
         $admitCard = AdmitCard::findOrFail($id);
@@ -83,7 +71,7 @@ class AdmitCardController extends Controller
     }
 
 
-    // Update
+    
     public function update(Request $request, $id)
     {
         $admitCard = AdmitCard::findOrFail($id);
@@ -106,7 +94,7 @@ class AdmitCardController extends Controller
     }
 
 
-    // Delete
+    
     public function destroy($id)
     {
         $admitCard = AdmitCard::findOrFail($id);
@@ -120,7 +108,7 @@ class AdmitCardController extends Controller
     }
 
 
-    // Bulk Delete
+    
     public function bulkDelete()
     {
         AdmitCard::query()->delete();
