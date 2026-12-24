@@ -26,12 +26,12 @@ return new class extends Migration
 
             $table->string('apply_link', 500);
 
-            // PDF file path
+            
             $table->string('pdf_link')->nullable();
 
             $table->longText('description')->nullable();
 
-            // Job image path
+            
             $table->string('image')->nullable();
 
             $table->timestamps();
