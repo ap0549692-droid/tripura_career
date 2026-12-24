@@ -26,7 +26,7 @@ class AdminController extends Controller
         ));
     }
 
-        // ===== 1. AUTO FETCH JOBS - Filtered + Verified =====
+        
     public function fetchJobs(Request $request)
     {
         $count = 0;
@@ -75,7 +75,7 @@ class AdminController extends Controller
         }
     }
 
-    // ===== 2. AUTO FETCH SCHOLARSHIPS =====
+    
     public function fetchScholarships(Request $request)
     {
         try {
@@ -110,7 +110,7 @@ class AdminController extends Controller
         }
     }
 
-    // ===== 3 & 4. ADMIT CARD & RESULT =====
+    
     public function fetchAdmitCardsAuto(){ Log::info('Admit check '.now()); return true; }
     public function fetchResultsAuto(){ Log::info('Result check '.now()); return true; }
 }
