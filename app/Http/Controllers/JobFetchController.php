@@ -9,7 +9,7 @@ class JobFetchController extends Controller
 {
     public function fetch()
     {
-        // Sample Tripura Govt Jobs - will be fetched from Google if key is present, else this will work
+        
         $jobs = [
             ['title'=>'Tripura TPSC Combined Competitive Exam 2026','department'=>'TPSC','location'=>'Tripura','qualification'=>'Graduate','category'=>'State Govt','description'=>'Tripura Public Service Commission recruitment 2026','apply_link'=>'https://tpsc.tripura.gov.in','last_date'=>'2026-09-30'],
             ['title'=>'Tripura Health Department Staff Nurse Recruitment','department'=>'Health & Family Welfare','location'=>'Agartala','qualification'=>'BSc Nursing','category'=>'Medical','description'=>'Staff Nurse jobs in Tripura','apply_link'=>'https://tripura.gov.in','last_date'=>'2026-09-25'],
